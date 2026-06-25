@@ -1,0 +1,217 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterRoot.master.cs" Inherits="BIIS_PORTAL.MasterRoot" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head runat="server">
+
+    <title><%= _SystemPageTitle %></title>
+
+    <noscript>
+        <meta http-equiv="Refresh" content="0;URL=/error/js.html" />
+    </noscript>
+    <meta name="viewport" content="width=device-width, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0" />
+    <link rel="apple-touch-icon" sizes="57x57" href="assets/favicon/apple-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="assets/favicon/apple-icon-60x60.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="assets/favicon/apple-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="assets/favicon/apple-icon-76x76.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="assets/favicon/apple-icon-114x114.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="assets/favicon/apple-icon-120x120.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="assets/favicon/apple-icon-144x144.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="assets/favicon/apple-icon-152x152.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-icon-180x180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/android-icon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="assets/favicon/manifest.json" />
+    <meta name="msapplication-TileColor" content="#ffffff" />
+    <meta name="msapplication-TileImage" content="assets/favicon/ms-icon-144x144.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="stylesheet" href="assets/css/materialize.min.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/font-awesome.min.css" type="text/css" />
+    <link rel="stylesheet" href="assets/css/main.css" type="text/css" />
+    <script src="/assets/js/jquery-3.1.1.min.js"></script>
+    <script src="/assets/js/materialize.min.js"></script>
+    <script>
+        $(document).on("click", ".sidebar-close-btn", function (e) {
+            e.preventDefault();
+            $(".button-collapse").sideNav("hide");
+            $("#sidenav-overlay").trigger("click");
+        });
+        $(document).ready(function () {
+            $(".btn-menu-modern").sideNav();
+        });
+    </script>
+
+    <asp:ContentPlaceHolder ID="contentplaceholder_MasterRoot_Head" runat="server"></asp:ContentPlaceHolder>
+</head>
+
+<body>
+    <main>
+        <form id="form1" runat="server">
+
+            <nav runat="server" id="navTop" visible="false" class="topbar-shell z-depth-0">
+                <div class="nav-wrapper topbar-inner">
+                    <div class="topbar-left">
+                        <a href="#" data-activates="slide-out" class="btn-menu-modern" aria-label="Open navigation">
+                            <i class="fa fa-bars"></i>
+                        </a>
+
+                        <div class="topbar-brand">
+                            <div class="topbar-brand-mark">
+                                <img runat="server" src="~/tvs/images/BI-LOGO.png" alt="BI Logo" />
+                            </div>
+                            <div class="topbar-brand-text">
+                                <span class="topbar-brand-label">Bureau of Immigration</span>
+                                <span class="topbar-brand-title flow-text"><%= _SystemAppName %></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topbar-right">
+                        <div class="topbar-user-actions">
+                            <a runat="server" href="~/user/account-settings.aspx" class="topbar-action-link">
+                                <i class="fa fa-cog"></i>
+                                <span>Account Settings</span>
+                            </a>
+
+                            <a runat="server" href="~/user/employee-records.aspx" class="topbar-action-link">
+                                <i class="fa fa-desktop"></i>
+                                <span>Employee Records</span>
+                            </a>
+
+                            <a runat="server" href="~/logout.aspx" class="topbar-action-link danger">
+                                <i class="fa fa-sign-out"></i>
+                                <span>Log Out</span>
+                            </a>
+                        </div>
+                        |
+                        <div class="topbar-user-chip">
+                            <% if (_EmpImage == null)
+                                { %>
+                            <span class="topbar-avatar-icon"><i class="fa fa-user-circle"></i></span>
+                            <% }
+                                else
+                                { %>
+                            <img class="topbar-avatar-image" src='<%= _EmpImage %>' alt="User" />
+                            <% } %>
+                            <span class="topbar-user-name"><%= Session["DISPLAY_NAME"] %></span>
+                        </div>
+                    </div>
+
+                    <ul id="slide-out" class="side-nav ">
+
+
+
+
+
+                        <dx:ASPxPanel runat="server" ID="panelLeftNav" ClientIDMode="Static"
+                            Visible="false"
+                            ClientInstanceName="panelLeftNav"
+                            FixedPositionOverlap="true">
+
+                            <PanelCollection>
+                                <dx:PanelContent>
+
+                                    <div class="biis-sidebar-shell">
+
+                                        <div class="biis-sidebar-header">
+
+                                            <div class="logo-title">
+                                                <img runat="server" src="~/tvs/images/BI-LOGO.png" alt="BI Logo" />
+                                                <div class="title">
+                                                    <span>Bureau of Immigration</span>
+                                                    <strong>BIIS PORTAL</strong>
+
+                                                </div>
+                                            </div>
+
+                                            <a href="#!" class="sidebar-close-btn">
+                                                <i class="fa fa-times"></i>
+                                            </a>
+
+                                        </div>
+
+
+                                        <div class="mobile-user-actions">
+
+                                                                                        <div class="mobile-user-profile">
+
+                                                <% if (_EmpImage == null)
+                                                { %>
+                                                <span class="mobile-avatar">
+                                                    <i class="fa fa-user-circle"></i>
+                                                </span>
+                                                <% }
+                                                else
+                                                { %>
+                                                <img class="mobile-avatar-img" src="<%= _EmpImage %>" />
+                                                <% } %>
+
+                                                <div>
+                                                    <strong><%= Session["DISPLAY_NAME"] %></strong>
+                                                </div>
+
+                                            </div>
+
+                                            <a runat="server" href="~/user/account-settings.aspx">
+                                                <i class="fa fa-cog"></i>
+                                                <span>Account Settings</span>
+                                            </a>
+
+                                            <a runat="server" href="~/user/employee-records.aspx">
+                                                <i class="fa fa-desktop"></i>
+                                                <span>Employee Records</span>
+                                            </a>
+
+                                            <a runat="server" href="~/logout.aspx">
+                                                <i class="fa fa-sign-out"></i>
+                                                <span>Log Out</span>
+                                            </a>
+                                        </div>
+
+                                        <dx:ASPxMenu ID="menuNav"
+                                            runat="server"
+                                            CssClass="biis-sidebar-menu"
+                                            EnableSubMenuScrolling="true"
+                                            Orientation="Vertical"
+                                            Font-Size="Medium"
+                                            Width="100%">
+                                        </dx:ASPxMenu>
+
+
+                                    </div>
+
+                                </dx:PanelContent>
+                            </PanelCollection>
+                        </dx:ASPxPanel>
+
+                    </ul>
+                </div>
+            </nav>
+            <asp:ContentPlaceHolder ID="contentplaceholder_MasterRoot_Content" runat="server"></asp:ContentPlaceHolder>
+            <div id="divAssemblyInformation" runat="server" class="sys-footer"></div>
+            <script>
+                function closePanelLeftNav() {
+                    panelLeftNav.SetVisible(false);
+                }
+                function openPanelLeftNav() {
+                    panelLeftNav.SetVisible(true);
+                }
+                function navToggle() {
+                    $("#panelLeftNav").toggle(250);
+                }
+            </script>
+        </form>
+    </main>
+    <footer class="page-footer transparent">
+        <div class="footer-copyright transparent">
+            <div class="container center black-text">
+                <%= _AssemblyCopyright %> &nbsp; | &nbsp; 
+                <%= _AssemblyBuildVersion %>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

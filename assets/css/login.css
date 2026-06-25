@@ -1,0 +1,355 @@
+﻿
+.login-loader-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 15, 35, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all .3s ease;
+}
+
+.login-loader-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.login-loader-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.login-spinner {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 5px solid rgba(255,255,255,0.15);
+    border-top: 5px solid #ffffff;
+    animation: spinLoader 0.8s linear infinite;
+    box-shadow: 0 0 30px rgba(255,255,255,0.15);
+}
+
+.login-loader-text {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+@keyframes spinLoader {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+html, body, form {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.biis-login-card {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 34px 32px 28px;
+    border-radius: 28px;
+    background: linear-gradient(180deg, rgba(120, 95, 220, 0.14) 0%, rgb(0, 41, 139) 100%);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 25px 70px rgba(20, 10, 70, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #fff;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+
+
+
+    .biis-login-card.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+.biis-login-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.biis-login-icon {
+    width: 150px;
+    height: 84px;
+    margin: 0 auto 18px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+    .biis-login-icon img {
+        max-width: 58px;
+        max-height: 58px;
+        display: block;
+    }
+
+.biis-login-title {
+    margin: 0;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffffff;
+}
+
+.biis-login-subtitle {
+    margin: 10px 0 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.78);
+    text-align: center;
+}
+
+.biis-form-group {
+    margin-bottom: 20px;
+}
+
+.biis-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.biis-input-wrap {
+    position: relative;
+}
+
+.biis-input-icon,
+.biis-input-eye {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    color: rgba(220,230,255,0.85);
+    font-size: 18px;
+    pointer-events: none;
+}
+
+.biis-input-icon {
+    left: 16px;
+}
+
+.biis-input-eye {
+    right: 16px;
+}
+
+
+input[type="text"].dxeEditArea_MaterialCompact, input[type="password"].dxeEditArea_MaterialCompact {
+    margin-left: 30px;
+    margin-top: 0;
+    width: 300px;
+    margin-bottom: 0;
+}
+
+.biis-login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px 0 24px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.biis-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #f3f3ff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+    .biis-remember input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        accent-color: #ffffff;
+    }
+
+.biis-link,
+.biis-link a {
+    color: #bfe1ff !important;
+    font-size: 14px;
+    text-decoration: none !important;
+}
+
+.biis-login-action {
+    margin-bottom: 26px;
+}
+
+.biis-login-btn,
+.biis-login-btn .dxb {
+    width: 100% !important;
+}
+
+.biis-login-btn {
+    border: none !important;
+    background: linear-gradient(90deg, #3f8cff 0%, #d8c356 100%) !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    box-shadow: 0 14px 30px rgba(121, 64, 255, 0.35);
+}
+
+    .biis-login-btn .dxb,
+    .biis-login-btn span {
+        background: transparent !important;
+        color: #fff !important;
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        height: 52px !important;
+        line-height: 52px !important;
+        border: none !important;
+    }
+
+.biis-divider {
+    position: relative;
+    text-align: center;
+    margin: 0 0 22px;
+}
+
+    .biis-divider:before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(255,255,255,0.18);
+    }
+
+.biis-signup-text {
+    text-align: center;
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+}
+
+    .biis-signup-text a {
+        color: #8dd0ff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+@media (max-width: 1024px) {
+    .biis-login-card {
+        max-width: 420px;
+        padding: 30px 24px;
+    }
+
+    .biis-login-title {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 600px) {
+    .login-wrapper {
+        padding: 18px 12px;
+    }
+
+    .biis-login-card {
+        max-width: 100%;
+        margin: 0;
+        padding: 24px 18px;
+        border-radius: 20px;
+    }
+
+    .biis-login-title {
+        font-size: 28px;
+    }
+
+    .biis-login-subtitle {
+        font-size: 14px;
+    }
+
+    .biis-input input,
+    input[id*="txtUsername_I"],
+    input[id*="txtPassword_I"] {
+        height: 44px !important;
+        font-size: 14px !important;
+    }
+
+    .biis-login-btn span,
+    .biis-login-btn .dxb {
+        font-size: 16px !important;
+        height: 48px !important;
+        line-height: 48px !important;
+    }
+
+    .biis-login-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 400px) {
+    .biis-login-title {
+        font-size: 24px;
+    }
+
+    .biis-login-card {
+        padding: 20px 14px;
+    }
+}
+
+
+.backstretch img {
+    filter: blur(4px) brightness(0.65);
+}
+
+
+
+
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient( 135deg, rgba(6, 20, 45, 0.65), rgba(10, 35, 80, 0.85) );
+}
+
+/* OPTIONAL: subtle glow accents */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at top left, rgba(244, 207, 25, 0.12), transparent 30%), radial-gradient(circle at bottom right, rgba(255,255,255,0.08), transparent 30%);
+    pointer-events: none;
+}
+
